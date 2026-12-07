@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://crxeb12u0ossa"]
+
+[ext_resource type="Texture2D" uid="uid://cu6vi8ar7yoev" path="res://assets/icon.svg" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://chhd6ijkjcycf" path="res://scripts/player.gd" id="1_g2els"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bde3n"]
+radius = 27.0
+
+[sub_resource type="Animation" id="Animation_g2els"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_qhqgy"]
+resource_name = "swing_down"
+step = 0.0
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dqkch"]
+_data = {
+&"RESET": SubResource("Animation_g2els"),
+&"swing_down": SubResource("Animation_qhqgy")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=376803540]
+motion_mode = 1
+script = ExtResource("1_g2els")
+
+[node name="Visual" type="Node2D" parent="." unique_id=1871445159]
+
+[node name="Sprite" type="Sprite2D" parent="Visual" unique_id=47899267]
+modulate = Color(1, 0.27058825, 0.38039216, 1)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("1_3vyb7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1989622912]
+shape = SubResource("CircleShape2D_bde3n")
+
+[node name="WeaponPoint" type="Node2D" parent="." unique_id=717461125]
+
+[node name="SworldHolder" type="Node2D" parent="WeaponPoint" unique_id=1275986980]
+rotation = 1.2217305
+
+[node name="Sword" type="Sprite2D" parent="WeaponPoint/SworldHolder" unique_id=1516967727]
+position = Vector2(34, 0)
+scale = Vector2(0.4, 0.08)
+texture = ExtResource("1_3vyb7")
+
+[node name="Slash" type="Polygon2D" parent="WeaponPoint" unique_id=185242578]
+visible = false
+modulate = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(20, -55, 45, -45, 62, -25, 68, 0, 62, 25, 45, 45, 20, 55, 30, 38, 44, 20, 48, 0, 44, -20, 30, -38)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1402952406]
+libraries/ = SubResource("AnimationLibrary_dqkch")

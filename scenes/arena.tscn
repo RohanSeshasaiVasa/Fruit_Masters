@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cyjulv67inufy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ug7gw"]
+size = Vector2(1280, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e05a3"]
+size = Vector2(1280, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wl4x5"]
+size = Vector2(36, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_olpmc"]
+size = Vector2(36, 720)
+
+[node name="Arena" type="Node2D" unique_id=2085096961]
+
+[node name="Border" type="ColorRect" parent="." unique_id=107428525]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.54901963, 0.23137255, 0.36862746, 1)
+
+[node name="Floor" type="ColorRect" parent="." unique_id=1283664619]
+offset_left = 36.0
+offset_top = 36.0
+offset_right = 1244.0
+offset_bottom = 684.0
+mouse_filter = 2
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=627789603]
+
+[node name="Top" type="CollisionShape2D" parent="Walls" unique_id=1595543882]
+position = Vector2(640, 18)
+shape = SubResource("RectangleShape2D_ug7gw")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls" unique_id=97862796]
+position = Vector2(640, 702)
+shape = SubResource("RectangleShape2D_e05a3")
+
+[node name="Left" type="CollisionShape2D" parent="Walls" unique_id=1105902289]
+position = Vector2(18, 360)
+shape = SubResource("RectangleShape2D_wl4x5")
+
+[node name="Right" type="CollisionShape2D" parent="Walls" unique_id=1495121505]
+position = Vector2(1262, 360)
+shape = SubResource("RectangleShape2D_olpmc")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1320275657]
+position = Vector2(640, 360)
