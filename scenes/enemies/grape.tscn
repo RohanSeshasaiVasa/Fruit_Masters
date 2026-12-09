@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b4c8b8c7tgbnp"]
+
+[ext_resource type="Script" uid="uid://bticrc5cb400k" path="res://scripts/enemy.gd" id="1_kww1g"]
+[ext_resource type="Texture2D" uid="uid://cu6vi8ar7yoev" path="res://assets/icon.svg" id="2_qjsos"]
+[ext_resource type="Script" uid="uid://c2nqfpfh70j7x" path="res://scripts/hurtbox.gd" id="3_ngl6x"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bde3n"]
+radius = 18.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_giyli"]
+radius = 17.0
+
+[node name="Grape" type="CharacterBody2D" unique_id=533630008]
+collision_layer = 4
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_kww1g")
+max_health = 20.0
+
+[node name="Visual" type="Node2D" parent="." unique_id=1045042454]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual" unique_id=541071317]
+modulate = Color(0.5803922, 0.3137255, 0.85882354, 1)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("2_qjsos")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=642244003]
+shape = SubResource("CircleShape2D_bde3n")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1084276502]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+script = ExtResource("3_ngl6x")
+metadata/_custom_type_script = "uid://c2nqfpfh70j7x"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1725769946]
+shape = SubResource("CircleShape2D_giyli")
