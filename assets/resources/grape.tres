@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="FruitData" format=3 uid="uid://c886kqtyd206g"]
+
+[ext_resource type="Script" uid="uid://ch6ute4ujsm0j" path="res://scripts/fruit_data.gd" id="1_l4aj1"]
+
+[resource]
+script = ExtResource("1_l4aj1")
+color = Color(0.5803922, 0.3137255, 0.85882354, 1)
+metadata/_custom_type_script = "uid://ch6ute4ujsm0j"

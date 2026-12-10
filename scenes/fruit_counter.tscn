@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d6glgoaxxdy6"]
+
+[ext_resource type="Script" uid="uid://drop45ek7grwq" path="res://scripts/fruit_counter.gd" id="1_3p5ej"]
+[ext_resource type="Texture2D" uid="uid://cu6vi8ar7yoev" path="res://assets/icon.svg" id="2_a25p4"]
+
+[node name="FruitCounter" type="HBoxContainer" unique_id=1704161512]
+script = ExtResource("1_3p5ej")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=2133497488]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("2_a25p4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Count" type="Label" parent="." unique_id=220568112]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "0"

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://crxeb12u0ossa" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://cyjulv67inufy" path="res://scenes/arena.tscn" id="1_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://b4c8b8c7tgbnp" path="res://scenes/enemies/grape.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://dhjhffevo17pv" path="res://scenes/hud.tscn" id="4_lbhrr"]
 
 [node name="Game" type="Node2D" unique_id=568123071]
 
@@ -22,3 +23,5 @@ position = Vector2(669, 252)
 
 [node name="Grape4" parent="." unique_id=693450605 instance=ExtResource("3_lnu2h")]
 position = Vector2(547, 342)
+
+[node name="Hud" parent="." unique_id=878644913 instance=ExtResource("4_lbhrr")]

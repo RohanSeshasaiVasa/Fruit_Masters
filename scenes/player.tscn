@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cu6vi8ar7yoev" path="res://assets/icon.svg" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://chhd6ijkjcycf" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Script" uid="uid://co1cplhs5gar3" path="res://scripts/hitbox.gd" id="3_qhqgy"]
+[ext_resource type="Script" uid="uid://c2nqfpfh70j7x" path="res://scripts/hurtbox.gd" id="4_dqkch"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bde3n"]
 radius = 27.0
@@ -138,9 +139,14 @@ _data = {
 &"swing_up": SubResource("Animation_dqkch")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dqkch"]
+size = Vector2(56, 56)
+
 [node name="Player" type="CharacterBody2D" unique_id=376803540 groups=["player"]]
 motion_mode = 1
 script = ExtResource("1_g2els")
+dash_duration = 0.3
+dash_cooldown = 0.3
 
 [node name="Visual" type="Node2D" parent="." unique_id=1871445159]
 
@@ -180,3 +186,14 @@ disabled = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1402952406]
 libraries/ = SubResource("AnimationLibrary_dqkch")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1218430528]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("4_dqkch")
+invincibilty_time = 0.8
+metadata/_custom_type_script = "uid://c2nqfpfh70j7x"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1694562234]
+shape = SubResource("RectangleShape2D_dqkch")

@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bticrc5cb400k" path="res://scripts/enemy.gd" id="1_kww1g"]
 [ext_resource type="Texture2D" uid="uid://cu6vi8ar7yoev" path="res://assets/icon.svg" id="2_qjsos"]
+[ext_resource type="Resource" uid="uid://c886kqtyd206g" path="res://assets/resources/grape.tres" id="2_rc0o4"]
 [ext_resource type="Script" uid="uid://c2nqfpfh70j7x" path="res://scripts/hurtbox.gd" id="3_ngl6x"]
+[ext_resource type="Script" uid="uid://co1cplhs5gar3" path="res://scripts/hitbox.gd" id="4_43dgt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bde3n"]
 radius = 18.0
@@ -10,12 +12,16 @@ radius = 18.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_giyli"]
 radius = 17.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_euywh"]
+radius = 14.0
+
 [node name="Grape" type="CharacterBody2D" unique_id=533630008]
 collision_layer = 4
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_kww1g")
 max_health = 20.0
+drop_fruit = ExtResource("2_rc0o4")
 
 [node name="Visual" type="Node2D" parent="." unique_id=1045042454]
 
@@ -36,3 +42,14 @@ metadata/_custom_type_script = "uid://c2nqfpfh70j7x"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1725769946]
 shape = SubResource("CircleShape2D_giyli")
+
+[node name="ContactHitbox" type="Area2D" parent="." unique_id=1025162091]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_43dgt")
+knockback_force = 400.0
+metadata/_custom_type_script = "uid://co1cplhs5gar3"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox" unique_id=1788793697]
+shape = SubResource("CircleShape2D_euywh")

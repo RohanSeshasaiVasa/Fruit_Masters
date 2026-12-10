@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cksgftl3rjuyn"]
+
+[ext_resource type="Texture2D" uid="uid://cu6vi8ar7yoev" path="res://assets/icon.svg" id="1_611ep"]
+[ext_resource type="Script" uid="uid://hee5karbb460" path="res://scripts/fruit_pickup.gd" id="1_hlpb0"]
+
+[node name="FruitPickup" type="Node2D" unique_id=25503042]
+script = ExtResource("1_hlpb0")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=46849653]
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("1_611ep")

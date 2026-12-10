@@ -2,9 +2,14 @@ class_name enemy
 extends CharacterBody2D
 
 const KNOCKBACK_FRICTION: float = 500.0
+const FRUIT_PICKUP_SCENE: PackedScene = preload("res://scenes/fruit_pickup.tscn")
 
 @export var move_speed: float = 120.0
 @export var max_health: float = 30.0
+
+@export_group("Drops")
+@export var drop_fruit: FruitData
+@export var drop_count: int = 1
 
 @onready var sprite: Sprite2D = $Visual/Sprite2D
 @onready var hurtbox: Hurtbox = $Hurtbox
@@ -12,6 +17,10 @@ const KNOCKBACK_FRICTION: float = 500.0
 var target: Node2D
 var health: float
 var knockback: Vector2 = Vector2.ZERO
+
+func die() -> void:
+	_drop_fruit()
+	queue_free()
 
 func _ready() -> void:
 	target = get_tree().get_first_node_in_group("player")
@@ -44,6 +53,12 @@ func take_damage(amount: float) -> void:
 	print("%s took %d damage → %d HP left" % [name, amount, health])
 	if health <= 0.0:
 		die()
-		
-func die() -> void:
-	queue_free()
+
+func _drop_fruit() -> void:
+	if drop_fruit == null:
+		return
+	for i in drop_count:
+		var pickup := FRUIT_PICKUP_SCENE.instantiate() as FruitPickup
+		pickup.fruit = drop_fruit
+		pickup.position = position
+		get_parent().add_child.call_deferred(pickup)

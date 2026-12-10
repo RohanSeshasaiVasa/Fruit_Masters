@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dhjhffevo17pv"]
+
+[ext_resource type="Script" uid="uid://dtp6hqft33k52" path="res://scripts/hud.gd" id="1_ahhtf"]
+[ext_resource type="PackedScene" uid="uid://d6glgoaxxdy6" path="res://scenes/fruit_counter.tscn" id="2_oo0fn"]
+[ext_resource type="Resource" uid="uid://c886kqtyd206g" path="res://assets/resources/grape.tres" id="3_5ysmq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ysmq"]
+bg_color = Color(0.16862746, 0.09019608, 0.15686275, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oo0fn"]
+bg_color = Color(1, 0.27058825, 0.38039216, 1)
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Hud" type="CanvasLayer" unique_id=878644913]
+script = ExtResource("1_ahhtf")
+
+[node name="TopLeft" type="VBoxContainer" parent="." unique_id=272476636]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 60.0
+offset_bottom = 60.0
+theme_override_constants/separation = 8
+
+[node name="HealthBar" type="ProgressBar" parent="TopLeft" unique_id=1690800540]
+custom_minimum_size = Vector2(300, 28)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_5ysmq")
+theme_override_styles/fill = SubResource("StyleBoxFlat_oo0fn")
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="TopLeft/HealthBar" unique_id=553217023]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FruitCounter" parent="TopLeft" unique_id=1704161512 instance=ExtResource("2_oo0fn")]
+layout_mode = 2
+fruit = ExtResource("3_5ysmq")
