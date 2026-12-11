@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FruitData" format=3 uid="uid://b2nfwlbrd4eej"]
+
+[ext_resource type="Script" uid="uid://ch6ute4ujsm0j" path="res://scripts/fruit_data.gd" id="1_w5avx"]
+
+[resource]
+script = ExtResource("1_w5avx")
+id = &"pineapple"
+display_name = "Pineapple"
+color = Color(0.72156864, 0.8, 0.2509804, 1)
+metadata/_custom_type_script = "uid://ch6ute4ujsm0j"

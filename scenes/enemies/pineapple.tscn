@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cuhjcheuhl28d"]
+
+[ext_resource type="Script" uid="uid://7scf0we8o4tp" path="res://scripts/pineapple.gd" id="1_gbqi1"]
+[ext_resource type="Resource" uid="uid://b2nfwlbrd4eej" path="res://assets/resources/pineapple.tres" id="2_qyeux"]
+[ext_resource type="Texture2D" uid="uid://cu6vi8ar7yoev" path="res://assets/icon.svg" id="3_mic2s"]
+[ext_resource type="Script" uid="uid://c2nqfpfh70j7x" path="res://scripts/hurtbox.gd" id="4_wj12x"]
+[ext_resource type="Script" uid="uid://co1cplhs5gar3" path="res://scripts/hitbox.gd" id="5_u1ya0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bde3n"]
+radius = 28.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_giyli"]
+radius = 30.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_euywh"]
+radius = 26.0
+
+[node name="Pineapple" type="CharacterBody2D" unique_id=533630008]
+collision_layer = 4
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_gbqi1")
+move_speed = 50.0
+max_health = 110.0
+knockback_resistance = 0.75
+drop_fruit = ExtResource("2_qyeux")
+drop_count = 3
+
+[node name="Visual" type="Node2D" parent="." unique_id=1045042454]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual" unique_id=541071317]
+modulate = Color(0.72156864, 0.8, 0.2509804, 1)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("3_mic2s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=642244003]
+shape = SubResource("CircleShape2D_bde3n")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1084276502]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+script = ExtResource("4_wj12x")
+metadata/_custom_type_script = "uid://c2nqfpfh70j7x"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1725769946]
+shape = SubResource("CircleShape2D_giyli")
+
+[node name="ContactHitbox" type="Area2D" parent="." unique_id=1025162091]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_u1ya0")
+damage = 14.0
+knockback_force = 400.0
+metadata/_custom_type_script = "uid://co1cplhs5gar3"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox" unique_id=1788793697]
+shape = SubResource("CircleShape2D_euywh")

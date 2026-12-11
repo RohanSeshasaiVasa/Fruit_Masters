@@ -3,7 +3,7 @@ extends Area2D
 
 signal hurt (hitbox: Hitbox)
 
-@export var invincibilty_time: float = 0.0
+@export var invincibility_time: float = 0.0
 
 var invincible: bool = false:
 	set(value):
@@ -22,8 +22,9 @@ func _physics_process(delta: float) -> void:
 			_check_overlaps()
 	
 func _on_area_entered(area: Node2D) -> void:
-	if area is Hitbox:
-		hurt.emit(area)
+	var hitbox := area as Hitbox
+	if hitbox:
+		_try_hurt(hitbox)
 
 func _check_overlaps() -> void:
 	if not monitoring:
@@ -38,8 +39,9 @@ func _try_hurt(hitbox: Hitbox) -> void:
 	if is_invincible():
 		return
 	hurt.emit(hitbox)
-	if invincibilty_time > 0.0:
-		_iframes_left = invincibilty_time
+	hitbox.hit_landed.emit(self)
+	if invincibility_time > 0.0:
+		_iframes_left = invincibility_time
 		
 func is_invincible() -> bool:
 	return invincible or _iframes_left > 0.0

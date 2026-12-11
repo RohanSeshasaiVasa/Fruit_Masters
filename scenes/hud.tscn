@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://dtp6hqft33k52" path="res://scripts/hud.gd" id="1_ahhtf"]
 [ext_resource type="PackedScene" uid="uid://d6glgoaxxdy6" path="res://scenes/fruit_counter.tscn" id="2_oo0fn"]
 [ext_resource type="Resource" uid="uid://c886kqtyd206g" path="res://assets/resources/grape.tres" id="3_5ysmq"]
+[ext_resource type="Resource" uid="uid://coxj6w2utt4hf" path="res://assets/resources/banana.tres" id="4_6fi6k"]
+[ext_resource type="Resource" uid="uid://dxw5k8tso0wel" path="res://assets/resources/orange.tres" id="5_uo2fv"]
+[ext_resource type="Resource" uid="uid://b2nfwlbrd4eej" path="res://assets/resources/pineapple.tres" id="6_047uy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ysmq"]
 bg_color = Color(0.16862746, 0.09019608, 0.15686275, 1)
@@ -48,3 +51,15 @@ vertical_alignment = 1
 [node name="FruitCounter" parent="TopLeft" unique_id=1704161512 instance=ExtResource("2_oo0fn")]
 layout_mode = 2
 fruit = ExtResource("3_5ysmq")
+
+[node name="FruitCounter2" parent="TopLeft" unique_id=1569613690 instance=ExtResource("2_oo0fn")]
+layout_mode = 2
+fruit = ExtResource("4_6fi6k")
+
+[node name="FruitCounter3" parent="TopLeft" unique_id=219960929 instance=ExtResource("2_oo0fn")]
+layout_mode = 2
+fruit = ExtResource("5_uo2fv")
+
+[node name="FruitCounter4" parent="TopLeft" unique_id=91577225 instance=ExtResource("2_oo0fn")]
+layout_mode = 2
+fruit = ExtResource("6_047uy")

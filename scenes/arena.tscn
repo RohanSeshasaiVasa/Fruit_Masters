@@ -26,6 +26,7 @@ offset_top = 36.0
 offset_right = 1244.0
 offset_bottom = 684.0
 mouse_filter = 2
+color = Color(1, 0.9019608, 0.8352941, 1)
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=627789603]
 

@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://c4lp2jrll3q7s"]
+
+[ext_resource type="Script" uid="uid://b2q0tnaqljmna" path="res://scripts/orange.gd" id="1_p851d"]
+[ext_resource type="Resource" uid="uid://dxw5k8tso0wel" path="res://assets/resources/orange.tres" id="2_76dp6"]
+[ext_resource type="Texture2D" uid="uid://cu6vi8ar7yoev" path="res://assets/icon.svg" id="3_rvfg2"]
+[ext_resource type="Script" uid="uid://c2nqfpfh70j7x" path="res://scripts/hurtbox.gd" id="4_a12ac"]
+[ext_resource type="Script" uid="uid://co1cplhs5gar3" path="res://scripts/hitbox.gd" id="5_1n8vq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bde3n"]
+radius = 21.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_giyli"]
+radius = 23.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_euywh"]
+radius = 19.0
+
+[node name="Orange" type="CharacterBody2D" unique_id=533630008]
+collision_layer = 4
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_p851d")
+move_speed = 80.0
+max_health = 48.0
+drop_fruit = ExtResource("2_76dp6")
+drop_count = 2
+
+[node name="AimLine" type="Line2D" parent="." unique_id=839402696]
+visible = false
+points = PackedVector2Array(0, 0, 220, 0)
+width = 6.0
+default_color = Color(1, 0.54901963, 0.101960786, 0.47058824)
+
+[node name="Visual" type="Node2D" parent="." unique_id=1045042454]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual" unique_id=541071317]
+modulate = Color(1, 0.54901963, 0.101960786, 1)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_rvfg2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=642244003]
+shape = SubResource("CircleShape2D_bde3n")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1084276502]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+script = ExtResource("4_a12ac")
+metadata/_custom_type_script = "uid://c2nqfpfh70j7x"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1725769946]
+shape = SubResource("CircleShape2D_giyli")
+
+[node name="ContactHitbox" type="Area2D" parent="." unique_id=1025162091]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_1n8vq")
+knockback_force = 400.0
+metadata/_custom_type_script = "uid://co1cplhs5gar3"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox" unique_id=1788793697]
+shape = SubResource("CircleShape2D_euywh")

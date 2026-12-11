@@ -12,7 +12,7 @@ signal health_changed(current: float, maximum: float)
 @export var friction: float = 2600.0
 
 @export_group("Attack")
-@export var attack_dooldown: float = 0.35
+@export var attack_cooldown: float = 0.35
 
 @export_group("Dash")
 @export var dash_speed: float = 760.0
@@ -28,7 +28,7 @@ signal health_changed(current: float, maximum: float)
 var aim_direction: Vector2 = Vector2.RIGHT
 var health: float
 var is_dead: bool = false
-var _attack_cooldwon_left: float = 0.0
+var _attack_cooldown_left: float = 0.0
 var _swing_down: bool = true
 var _dash_time_left: float = 0.0
 var _dash_cooldown_left: float = 0.0
@@ -48,8 +48,8 @@ func _physics_process(delta: float) -> void:
 		_move(delta)
 	move_and_slide()
 	
-	_attack_cooldwon_left -= delta
-	if Input.is_action_pressed("attack") and _attack_cooldwon_left <= 0.0:
+	_attack_cooldown_left -= delta
+	if Input.is_action_pressed("attack") and _attack_cooldown_left <= 0.0:
 		_attack()
 	
 func _process(_delta: float) -> void:
@@ -74,7 +74,7 @@ func _aim() -> void:
 	sprite.flip_h = aim_direction.x < 0.0
 
 func _attack() -> void:
-	_attack_cooldwon_left = attack_dooldown
+	_attack_cooldown_left = attack_cooldown
 	animation_player.play("swing_down" if _swing_down else "swing_up")
 	_swing_down = not _swing_down
 

@@ -4,5 +4,6 @@
 
 [resource]
 script = ExtResource("1_l4aj1")
+id = &"grape"
 color = Color(0.5803922, 0.3137255, 0.85882354, 1)
 metadata/_custom_type_script = "uid://ch6ute4ujsm0j"

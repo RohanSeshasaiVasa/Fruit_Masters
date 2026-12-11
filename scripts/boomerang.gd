@@ -28,7 +28,7 @@ func _physics_process(delta: float) -> void:
 		if _travelled >= max_distance:
 			_returning = true
 	else:
-		var home := thrower. global_position if is_instance_valid(thrower) else _start_position
+		var home := thrower.global_position if is_instance_valid(thrower) else _start_position
 		_return_speed = minf(_return_speed + 900.0 * delta, speed * 1.2)
 		global_position = global_position.move_toward(home, _return_speed * delta)
 		if global_position.distance_to(home) < 16.0:

@@ -143,6 +143,7 @@ _data = {
 size = Vector2(56, 56)
 
 [node name="Player" type="CharacterBody2D" unique_id=376803540 groups=["player"]]
+collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_g2els")
 dash_duration = 0.3
@@ -192,7 +193,7 @@ collision_layer = 0
 collision_mask = 16
 monitorable = false
 script = ExtResource("4_dqkch")
-invincibilty_time = 0.8
+invincibility_time = 0.8
 metadata/_custom_type_script = "uid://c2nqfpfh70j7x"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1694562234]
