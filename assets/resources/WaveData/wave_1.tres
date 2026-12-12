@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WaveData" format=3 uid="uid://h48gymg4rm0b"]
+
+[ext_resource type="PackedScene" uid="uid://b4c8b8c7tgbnp" path="res://scenes/enemies/grape.tscn" id="1_esgq7"]
+[ext_resource type="Script" uid="uid://b1mebc7lgkjog" path="res://scripts/wave_data.gd" id="1_tjxel"]
+[ext_resource type="PackedScene" uid="uid://b34fq7qcox8bv" path="res://scenes/enemies/banana.tscn" id="2_cm11d"]
+
+[resource]
+script = ExtResource("1_tjxel")
+subtitle = "Grapes & Bananas"
+enemy_scenes = Array[PackedScene]([ExtResource("1_esgq7"), ExtResource("1_esgq7"), ExtResource("2_cm11d")])
+enemy_count = 8
+spawn_interval = 1.2
+metadata/_custom_type_script = "uid://b1mebc7lgkjog"

@@ -13,6 +13,7 @@ var _magnet_speed: float = 0.0
 var _wait: float = 0.4
 
 func _ready() -> void:
+	add_to_group("pickups")
 	_player = get_tree().get_first_node_in_group("player")
 	if fruit:
 		sprite.modulate = fruit.color
@@ -39,3 +40,6 @@ func _physics_process(delta: float) -> void:
 func _collect() -> void:
 	GameManager.add_fruit(fruit.id)
 	queue_free()
+
+func vaccum() -> void:
+	magnet_radius = 99999.0

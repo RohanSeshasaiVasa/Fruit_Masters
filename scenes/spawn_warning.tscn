@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c1vdflycm88t8"]
+
+[ext_resource type="Script" uid="uid://d1vt3du8m8ht6" path="res://scripts/spawn_warning.gd" id="1_m0c3r"]
+
+[node name="SpawnWarning" type="Node2D" unique_id=728719872]
+script = ExtResource("1_m0c3r")

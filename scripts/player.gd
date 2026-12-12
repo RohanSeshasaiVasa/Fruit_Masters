@@ -1,6 +1,8 @@
 class_name Player
 extends CharacterBody2D
 
+const MAX_SIZE: float = 1.5
+
 signal health_changed(current: float, maximum: float)
 
 @export_group("Health")
@@ -20,10 +22,11 @@ signal health_changed(current: float, maximum: float)
 @export var dash_cooldown: float = 0.8
 
 @onready var visual: Node2D = $Visual
-@onready var sprite: Sprite2D = $Visual/Sprite
+@onready var sprite: AnimatedSprite2D = $Visual/Sprite
 @onready var weapon_point: Node2D = $WeaponPoint
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var hurtbox: Hurtbox = $Hurtbox
+@onready var sword_hitbox: Hitbox = $WeaponPoint/SwordHitbox
 
 var aim_direction: Vector2 = Vector2.RIGHT
 var health: float
@@ -47,6 +50,7 @@ func _physics_process(delta: float) -> void:
 	if not is_dashing():
 		_move(delta)
 	move_and_slide()
+
 	
 	_attack_cooldown_left -= delta
 	if Input.is_action_pressed("attack") and _attack_cooldown_left <= 0.0:
@@ -127,3 +131,14 @@ func die() -> void:
 	tween.tween_property(visual, "scale", Vector2.ZERO, 0.5) \
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	get_tree().create_timer(1.5).timeout.connect(get_tree().reload_current_scene)
+
+func drink(recipe: JuiceRecipe) -> void:
+	max_health += recipe.max_health_bonus
+	health = minf(health + recipe.max_health_bonus + max_health * recipe.heal_percent, max_health)
+	sword_hitbox.damage += recipe.damage_bonus
+	move_speed += recipe.move_speed_bonus
+	attack_cooldown = maxf(0.15, attack_cooldown / (1.0 + recipe.attack_speed_bonus))
+	var new_size := minf(visual.scale.x + recipe.growth, MAX_SIZE)
+	visual.scale = Vector2.ONE * new_size
+	weapon_point.scale = Vector2.ONE * new_size
+	health_changed.emit(health, max_health)

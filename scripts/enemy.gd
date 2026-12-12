@@ -1,7 +1,7 @@
 class_name Enemy
 extends CharacterBody2D
 
-const KNOCKBACK_FRICTION: float = 500.0
+const KNOCKBACK_FRICTION: float = 1200.0
 const FRUIT_PICKUP_SCENE: PackedScene = preload("res://scenes/fruit_pickup.tscn")
 
 @export var move_speed: float = 120.0
@@ -12,7 +12,7 @@ const FRUIT_PICKUP_SCENE: PackedScene = preload("res://scenes/fruit_pickup.tscn"
 @export var drop_fruit: FruitData
 @export var drop_count: int = 1
 
-@onready var sprite: Sprite2D = $Visual/Sprite2D
+@onready var sprite: AnimatedSprite2D = $Visual/Sprite2D
 @onready var hurtbox: Hurtbox = $Hurtbox
 
 var target: Node2D
@@ -24,6 +24,7 @@ func die() -> void:
 	queue_free()
 
 func _ready() -> void:
+	add_to_group("enemies")
 	target = get_tree().get_first_node_in_group("player")
 	move_speed *= randf_range(0.9, 1.1)
 	health = max_health

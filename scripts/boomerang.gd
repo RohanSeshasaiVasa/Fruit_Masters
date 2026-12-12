@@ -14,6 +14,7 @@ var _returning: bool = false
 var _return_speed: float = 0.0
 
 func _ready() -> void:
+	add_to_group("projectiles") 
 	_start_position = global_position
 	body_entered.connect(_on_body_entered)
 	
@@ -28,6 +29,9 @@ func _physics_process(delta: float) -> void:
 		if _travelled >= max_distance:
 			_returning = true
 	else:
+		if not is_instance_valid(thrower):
+			queue_free()
+			return
 		var home := thrower.global_position if is_instance_valid(thrower) else _start_position
 		_return_speed = minf(_return_speed + 900.0 * delta, speed * 1.2)
 		global_position = global_position.move_toward(home, _return_speed * delta)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="JuiceRecipe" format=3 uid="uid://bvhwl47k1vm8u"]
+
+[ext_resource type="Script" uid="uid://ch6ute4ujsm0j" path="res://scripts/fruit_data.gd" id="1_rn5tx"]
+[ext_resource type="Script" uid="uid://dfcdn1r1cnc5a" path="res://scripts/juice_recipe.gd" id="2_we025"]
+
+[resource]
+script = ExtResource("2_we025")
+display_name = "Pineapple Power"
+description = "Makes you powerful and the ability to throw rings of spikes."
+color = Color(0.72156864, 0.8, 0.2509804, 1)
+damage_bonus = 10.0
+metadata/_custom_type_script = "uid://dfcdn1r1cnc5a"

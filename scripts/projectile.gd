@@ -7,6 +7,7 @@ extends Hitbox
 var direction: Vector2 = Vector2.RIGHT
 
 func _ready() -> void:
+	add_to_group("projectiles") 
 	rotation = direction.angle()
 	body_entered.connect(_on_body_entered)
 	hit_landed.connect(_on_hit_landed)

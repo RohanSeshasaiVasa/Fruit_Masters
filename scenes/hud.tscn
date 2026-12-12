@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://dtp6hqft33k52" path="res://scripts/hud.gd" id="1_ahhtf"]
 [ext_resource type="PackedScene" uid="uid://d6glgoaxxdy6" path="res://scenes/fruit_counter.tscn" id="2_oo0fn"]
-[ext_resource type="Resource" uid="uid://c886kqtyd206g" path="res://assets/resources/grape.tres" id="3_5ysmq"]
-[ext_resource type="Resource" uid="uid://coxj6w2utt4hf" path="res://assets/resources/banana.tres" id="4_6fi6k"]
-[ext_resource type="Resource" uid="uid://dxw5k8tso0wel" path="res://assets/resources/orange.tres" id="5_uo2fv"]
-[ext_resource type="Resource" uid="uid://b2nfwlbrd4eej" path="res://assets/resources/pineapple.tres" id="6_047uy"]
+[ext_resource type="Resource" uid="uid://c886kqtyd206g" path="res://assets/resources/FruitData/grape.tres" id="3_5ysmq"]
+[ext_resource type="Resource" uid="uid://coxj6w2utt4hf" path="res://assets/resources/FruitData/banana.tres" id="4_6fi6k"]
+[ext_resource type="Resource" uid="uid://dxw5k8tso0wel" path="res://assets/resources/FruitData/orange.tres" id="5_uo2fv"]
+[ext_resource type="Resource" uid="uid://b2nfwlbrd4eej" path="res://assets/resources/FruitData/pineapple.tres" id="6_047uy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ysmq"]
 bg_color = Color(0.16862746, 0.09019608, 0.15686275, 1)
@@ -63,3 +63,31 @@ fruit = ExtResource("5_uo2fv")
 [node name="FruitCounter4" parent="TopLeft" unique_id=91577225 instance=ExtResource("2_oo0fn")]
 layout_mode = 2
 fruit = ExtResource("6_047uy")
+
+[node name="Banner" type="VBoxContainer" parent="." unique_id=324641036]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BannerTitle" type="Label" parent="Banner" unique_id=2078602856]
+layout_mode = 2
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 64
+text = "Wave 1"
+horizontal_alignment = 1
+
+[node name="BannerSubtitle" type="Label" parent="Banner" unique_id=2109644070]
+layout_mode = 2
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "Grapes & Bananas"
+horizontal_alignment = 1

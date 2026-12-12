@@ -1,9 +1,45 @@
 [gd_scene format=3 uid="uid://crxeb12u0ossa"]
 
-[ext_resource type="Texture2D" uid="uid://cu6vi8ar7yoev" path="res://assets/icon.svg" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://chhd6ijkjcycf" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://c4tpwvv448mn3" path="res://assets/cute_strawberry_still.png" id="1_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://edamfvf0y0a0" path="res://assets/cute_strawberry_run.png" id="2_qlg0r"]
 [ext_resource type="Script" uid="uid://co1cplhs5gar3" path="res://scripts/hitbox.gd" id="3_qhqgy"]
 [ext_resource type="Script" uid="uid://c2nqfpfh70j7x" path="res://scripts/hurtbox.gd" id="4_dqkch"]
+[ext_resource type="Texture2D" uid="uid://p0bsd8f2jkew" path="res://assets/Iicon_32_01.png" id="4_tuyoq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
+atlas = ExtResource("2_qlg0r")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
+atlas = ExtResource("2_qlg0r")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
+atlas = ExtResource("1_qlg0r")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_giyli"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tuyoq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjrip")
+}],
+"loop": 1,
+"name": &"cute_strawberry_run",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smehm")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 1.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bde3n"]
 radius = 27.0
@@ -146,15 +182,15 @@ size = Vector2(56, 56)
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_g2els")
-dash_duration = 0.3
-dash_cooldown = 0.3
+move_speed = 280.0
+dash_cooldown = 0.7
 
 [node name="Visual" type="Node2D" parent="." unique_id=1871445159]
 
-[node name="Sprite" type="Sprite2D" parent="Visual" unique_id=47899267]
-modulate = Color(1, 0.27058825, 0.38039216, 1)
-scale = Vector2(0.42, 0.42)
-texture = ExtResource("1_3vyb7")
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual" unique_id=783364190]
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_giyli")
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1989622912]
 shape = SubResource("CircleShape2D_bde3n")
@@ -164,9 +200,10 @@ shape = SubResource("CircleShape2D_bde3n")
 [node name="SworldHolder" type="Node2D" parent="WeaponPoint" unique_id=1275986980]
 
 [node name="Sword" type="Sprite2D" parent="WeaponPoint/SworldHolder" unique_id=1516967727]
-position = Vector2(34, 0)
-scale = Vector2(0.4, 0.08)
-texture = ExtResource("1_3vyb7")
+position = Vector2(30, 0)
+rotation = 0.7853982
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("4_tuyoq")
 
 [node name="Slash" type="Polygon2D" parent="WeaponPoint" unique_id=185242578]
 modulate = Color(1, 1, 1, 0)

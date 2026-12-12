@@ -1,10 +1,32 @@
 [gd_scene format=3 uid="uid://c4lp2jrll3q7s"]
 
 [ext_resource type="Script" uid="uid://b2q0tnaqljmna" path="res://scripts/orange.gd" id="1_p851d"]
-[ext_resource type="Resource" uid="uid://dxw5k8tso0wel" path="res://assets/resources/orange.tres" id="2_76dp6"]
-[ext_resource type="Texture2D" uid="uid://cu6vi8ar7yoev" path="res://assets/icon.svg" id="3_rvfg2"]
+[ext_resource type="Resource" uid="uid://dxw5k8tso0wel" path="res://assets/resources/FruitData/orange.tres" id="2_76dp6"]
+[ext_resource type="Texture2D" uid="uid://ct07kaisfjlgp" path="res://assets/cute_orange_run (1).png" id="3_76dp6"]
 [ext_resource type="Script" uid="uid://c2nqfpfh70j7x" path="res://scripts/hurtbox.gd" id="4_a12ac"]
 [ext_resource type="Script" uid="uid://co1cplhs5gar3" path="res://scripts/hitbox.gd" id="5_1n8vq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8byjn"]
+atlas = ExtResource("3_76dp6")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rvfg2"]
+atlas = ExtResource("3_76dp6")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bde3n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8byjn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rvfg2")
+}],
+"loop": 1,
+"name": &"cute_orange_run",
+"speed": 8.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bde3n"]
 radius = 21.0
@@ -33,10 +55,10 @@ default_color = Color(1, 0.54901963, 0.101960786, 0.47058824)
 
 [node name="Visual" type="Node2D" parent="." unique_id=1045042454]
 
-[node name="Sprite2D" type="Sprite2D" parent="Visual" unique_id=541071317]
-modulate = Color(1, 0.54901963, 0.101960786, 1)
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("3_rvfg2")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Visual" unique_id=270381581]
+scale = Vector2(2.2, 2.2)
+sprite_frames = SubResource("SpriteFrames_bde3n")
+animation = &"cute_orange_run"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=642244003]
 shape = SubResource("CircleShape2D_bde3n")

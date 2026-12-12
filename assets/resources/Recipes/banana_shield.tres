@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="JuiceRecipe" format=3 uid="uid://cdkk8nn6jydo3"]
+
+[ext_resource type="Script" uid="uid://ch6ute4ujsm0j" path="res://scripts/fruit_data.gd" id="1_j83sr"]
+[ext_resource type="Script" uid="uid://dfcdn1r1cnc5a" path="res://scripts/juice_recipe.gd" id="2_a50l1"]
+[ext_resource type="Resource" uid="uid://coxj6w2utt4hf" path="res://assets/resources/FruitData/banana.tres" id="2_gvbjc"]
+
+[resource]
+script = ExtResource("2_a50l1")
+display_name = "Banana Shield"
+description = "Get the power of shield."
+color = Color(1, 0.8862745, 0.24705882, 1)
+ingredients = Dictionary[ExtResource("1_j83sr"), int]({
+ExtResource("2_gvbjc"): 3
+})
+max_health_bonus = 30.0
+metadata/_custom_type_script = "uid://dfcdn1r1cnc5a"

@@ -1,10 +1,46 @@
 [gd_scene format=3 uid="uid://cuhjcheuhl28d"]
 
 [ext_resource type="Script" uid="uid://7scf0we8o4tp" path="res://scripts/pineapple.gd" id="1_gbqi1"]
-[ext_resource type="Resource" uid="uid://b2nfwlbrd4eej" path="res://assets/resources/pineapple.tres" id="2_qyeux"]
-[ext_resource type="Texture2D" uid="uid://cu6vi8ar7yoev" path="res://assets/icon.svg" id="3_mic2s"]
+[ext_resource type="Resource" uid="uid://b2nfwlbrd4eej" path="res://assets/resources/FruitData/pineapple.tres" id="2_qyeux"]
+[ext_resource type="Texture2D" uid="uid://b6ev4npyqi21c" path="res://assets/Pineapple_Walk.png" id="3_qyeux"]
 [ext_resource type="Script" uid="uid://c2nqfpfh70j7x" path="res://scripts/hurtbox.gd" id="4_wj12x"]
 [ext_resource type="Script" uid="uid://co1cplhs5gar3" path="res://scripts/hitbox.gd" id="5_u1ya0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3h2sb"]
+atlas = ExtResource("3_qyeux")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mic2s"]
+atlas = ExtResource("3_qyeux")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wj12x"]
+atlas = ExtResource("3_qyeux")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1ya0"]
+atlas = ExtResource("3_qyeux")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bde3n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3h2sb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mic2s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wj12x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1ya0")
+}],
+"loop": 1,
+"name": &"pineapple_run",
+"speed": 8.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bde3n"]
 radius = 28.0
@@ -28,10 +64,10 @@ drop_count = 3
 
 [node name="Visual" type="Node2D" parent="." unique_id=1045042454]
 
-[node name="Sprite2D" type="Sprite2D" parent="Visual" unique_id=541071317]
-modulate = Color(0.72156864, 0.8, 0.2509804, 1)
-scale = Vector2(0.52, 0.52)
-texture = ExtResource("3_mic2s")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Visual" unique_id=205199791]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_bde3n")
+animation = &"pineapple_run"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=642244003]
 shape = SubResource("CircleShape2D_bde3n")

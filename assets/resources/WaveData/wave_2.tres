@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WaveData" format=3 uid="uid://dahu8l476vun2"]
+
+[ext_resource type="Script" uid="uid://b1mebc7lgkjog" path="res://scripts/wave_data.gd" id="1_g56d3"]
+[ext_resource type="PackedScene" uid="uid://c4lp2jrll3q7s" path="res://scenes/enemies/orange.tscn" id="1_so6tc"]
+[ext_resource type="PackedScene" uid="uid://cuhjcheuhl28d" path="res://scenes/enemies/pineapple.tscn" id="2_7mnmj"]
+
+[resource]
+script = ExtResource("1_g56d3")
+title = "Wave 2"
+subtitle = "Oranges & Pineapples"
+enemy_scenes = Array[PackedScene]([ExtResource("1_so6tc"), ExtResource("1_so6tc"), ExtResource("2_7mnmj")])
+enemy_count = 14
+max_alive = 7
+metadata/_custom_type_script = "uid://b1mebc7lgkjog"

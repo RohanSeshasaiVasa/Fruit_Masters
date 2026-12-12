@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="JuiceRecipe" format=3 uid="uid://dsm7aomrphtif"]
+
+[ext_resource type="Script" uid="uid://ch6ute4ujsm0j" path="res://scripts/fruit_data.gd" id="1_8e7nl"]
+[ext_resource type="Resource" uid="uid://dxw5k8tso0wel" path="res://assets/resources/FruitData/orange.tres" id="2_65cmx"]
+[ext_resource type="Script" uid="uid://dfcdn1r1cnc5a" path="res://scripts/juice_recipe.gd" id="2_ji3ik"]
+
+[resource]
+script = ExtResource("2_ji3ik")
+display_name = "Orange Zoom"
+description = "Freeze the game, zoom into a monster and swing your sword - no matter the distance. Works for 5 seconds."
+color = Color(1, 0.54901963, 0.101960786, 1)
+ingredients = Dictionary[ExtResource("1_8e7nl"), int]({
+ExtResource("2_65cmx"): 3
+})
+move_speed_bonus = 50.0
+metadata/_custom_type_script = "uid://dfcdn1r1cnc5a"

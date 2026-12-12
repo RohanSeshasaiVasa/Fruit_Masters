@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="JuiceRecipe" format=3 uid="uid://8qns85kbsm0f"]
+
+[ext_resource type="Script" uid="uid://ch6ute4ujsm0j" path="res://scripts/fruit_data.gd" id="1_thfm6"]
+[ext_resource type="Script" uid="uid://dfcdn1r1cnc5a" path="res://scripts/juice_recipe.gd" id="2_1053u"]
+[ext_resource type="Resource" uid="uid://c886kqtyd206g" path="res://assets/resources/FruitData/grape.tres" id="2_o7bmc"]
+
+[resource]
+script = ExtResource("2_1053u")
+description = "Makes you faster for 5 seconds."
+color = Color(0.5803922, 0.3137255, 0.85882354, 1)
+ingredients = Dictionary[ExtResource("1_thfm6"), int]({
+ExtResource("2_o7bmc"): 4
+})
+attack_speed_bonus = 0.25
+metadata/_custom_type_script = "uid://dfcdn1r1cnc5a"

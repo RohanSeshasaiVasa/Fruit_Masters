@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c5uf65puhdo8a"]
+
+[ext_resource type="Script" uid="uid://d2sjpupw4wpf6" path="res://scripts/spawner.gd" id="1_2vbf6"]
+
+[node name="Spawner" type="Node2D" unique_id=1754223955]
+script = ExtResource("1_2vbf6")
+
+[node name="SpawnArea" type="ReferenceRect" parent="." unique_id=509742282]
+offset_left = 80.0
+offset_top = 80.0
+offset_right = 1200.0
+offset_bottom = 640.0
+mouse_filter = 2

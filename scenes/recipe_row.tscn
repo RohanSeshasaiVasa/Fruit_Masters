@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cs62a8u3crh81"]
+
+[ext_resource type="Script" uid="uid://b6ille35qfgw8" path="res://scripts/recipe_row.gd" id="1_fudw1"]
+
+[node name="RecipeRow" type="HBoxContainer" unique_id=1727135351]
+theme_override_constants/separation = 16
+script = ExtResource("1_fudw1")
+
+[node name="ColorSwatch" type="ColorRect" parent="." unique_id=347433818]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Info" type="VBoxContainer" parent="." unique_id=1097678349]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NameLabel" type="Label" parent="Info" unique_id=150474766]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Juice
+"
+
+[node name="IngredientsLabel" type="Label" parent="Info" unique_id=567970422]
+layout_mode = 2
+text = "4 x Grape"
+
+[node name="BlendButton" type="Button" parent="." unique_id=682525493]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "BLEND"

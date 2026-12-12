@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://dxs0yy7yke27l"]
+
+[ext_resource type="Script" uid="uid://dhfjre4dgkect" path="res://scripts/juice_bar.gd" id="1_x3edh"]
+[ext_resource type="PackedScene" uid="uid://d6glgoaxxdy6" path="res://scenes/fruit_counter.tscn" id="2_3hvoi"]
+[ext_resource type="PackedScene" uid="uid://cs62a8u3crh81" path="res://scenes/recipe_row.tscn" id="2_7e28s"]
+[ext_resource type="Resource" uid="uid://8qns85kbsm0f" path="res://assets/resources/Recipes/grape_rush.tres" id="3_c7dkc"]
+[ext_resource type="Resource" uid="uid://c886kqtyd206g" path="res://assets/resources/FruitData/grape.tres" id="3_k02yy"]
+[ext_resource type="Resource" uid="uid://cdkk8nn6jydo3" path="res://assets/resources/Recipes/banana_shield.tres" id="4_03h4l"]
+[ext_resource type="Resource" uid="uid://coxj6w2utt4hf" path="res://assets/resources/FruitData/banana.tres" id="4_y6ynl"]
+[ext_resource type="Resource" uid="uid://dxw5k8tso0wel" path="res://assets/resources/FruitData/orange.tres" id="5_8wwp5"]
+[ext_resource type="Resource" uid="uid://dsm7aomrphtif" path="res://assets/resources/Recipes/orange_zoom.tres" id="5_mjdqv"]
+[ext_resource type="Resource" uid="uid://b2nfwlbrd4eej" path="res://assets/resources/FruitData/pineapple.tres" id="6_3igqm"]
+[ext_resource type="Resource" uid="uid://bvhwl47k1vm8u" path="res://assets/resources/Recipes/pineapple_power.tres" id="6_s81ys"]
+[ext_resource type="Resource" uid="uid://dy2litb06jrku" path="res://assets/resources/Recipes/tropical_punch.tres" id="7_3hvoi"]
+
+[node name="JuiceBar" type="CanvasLayer" unique_id=1818402238]
+process_mode = 3
+layer = 20
+script = ExtResource("1_x3edh")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1762186305]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6666667)
+
+[node name="Panel" type="PanelContainer" parent="Dim" unique_id=378996706]
+custom_minimum_size = Vector2(720, 480)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Dim/Panel" unique_id=712911537]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Dim/Panel/Margin" unique_id=597119197]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Dim/Panel/Margin/VBox" unique_id=221444767]
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 40
+text = "The Juice Bar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Dim/Panel/Margin/VBox" unique_id=743112693]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="FruitCounter" parent="Dim/Panel/Margin/VBox/HBoxContainer" unique_id=1704161512 instance=ExtResource("2_3hvoi")]
+layout_mode = 2
+fruit = ExtResource("3_k02yy")
+
+[node name="FruitCounter2" parent="Dim/Panel/Margin/VBox/HBoxContainer" unique_id=1973189575 instance=ExtResource("2_3hvoi")]
+layout_mode = 2
+fruit = ExtResource("4_y6ynl")
+
+[node name="FruitCounter3" parent="Dim/Panel/Margin/VBox/HBoxContainer" unique_id=1563561970 instance=ExtResource("2_3hvoi")]
+layout_mode = 2
+fruit = ExtResource("5_8wwp5")
+
+[node name="FruitCounter4" parent="Dim/Panel/Margin/VBox/HBoxContainer" unique_id=505449661 instance=ExtResource("2_3hvoi")]
+layout_mode = 2
+fruit = ExtResource("6_3igqm")
+
+[node name="Message" type="Label" parent="Dim/Panel/Margin/VBox" unique_id=873597992]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RecipeList" type="VBoxContainer" parent="Dim/Panel/Margin/VBox" unique_id=1360573416]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="RecipeRow" parent="Dim/Panel/Margin/VBox/RecipeList" unique_id=1727135351 instance=ExtResource("2_7e28s")]
+layout_mode = 2
+recipe = ExtResource("3_c7dkc")
+
+[node name="RecipeRow2" parent="Dim/Panel/Margin/VBox/RecipeList" unique_id=579981911 instance=ExtResource("2_7e28s")]
+layout_mode = 2
+recipe = ExtResource("4_03h4l")
+
+[node name="RecipeRow3" parent="Dim/Panel/Margin/VBox/RecipeList" unique_id=372502869 instance=ExtResource("2_7e28s")]
+layout_mode = 2
+recipe = ExtResource("5_mjdqv")
+
+[node name="RecipeRow4" parent="Dim/Panel/Margin/VBox/RecipeList" unique_id=1779100481 instance=ExtResource("2_7e28s")]
+layout_mode = 2
+recipe = ExtResource("6_s81ys")
+
+[node name="RecipeRow5" parent="Dim/Panel/Margin/VBox/RecipeList" unique_id=1573339194 instance=ExtResource("2_7e28s")]
+layout_mode = 2
+recipe = ExtResource("7_3hvoi")
+
+[node name="NextButton" type="Button" parent="Dim/Panel/Margin/VBox" unique_id=1822767599]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Next Wave >"

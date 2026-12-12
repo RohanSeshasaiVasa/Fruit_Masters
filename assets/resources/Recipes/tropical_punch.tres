@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="JuiceRecipe" format=3 uid="uid://dy2litb06jrku"]
+
+[ext_resource type="Script" uid="uid://ch6ute4ujsm0j" path="res://scripts/fruit_data.gd" id="1_05g45"]
+[ext_resource type="Resource" uid="uid://c886kqtyd206g" path="res://assets/resources/FruitData/grape.tres" id="2_fnyu3"]
+[ext_resource type="Script" uid="uid://dfcdn1r1cnc5a" path="res://scripts/juice_recipe.gd" id="2_naoa3"]
+[ext_resource type="Resource" uid="uid://coxj6w2utt4hf" path="res://assets/resources/FruitData/banana.tres" id="3_7k2nw"]
+[ext_resource type="Resource" uid="uid://dxw5k8tso0wel" path="res://assets/resources/FruitData/orange.tres" id="4_qp1k8"]
+[ext_resource type="Resource" uid="uid://b2nfwlbrd4eej" path="res://assets/resources/FruitData/pineapple.tres" id="5_7k2nw"]
+
+[resource]
+script = ExtResource("2_naoa3")
+display_name = "Tropical Punch"
+description = "Become invincible, maximum strength, too much speed and no cooldown on dashes."
+color = Color(1, 0.27058825, 0.38039216, 1)
+ingredients = Dictionary[ExtResource("1_05g45"), int]({
+ExtResource("2_fnyu3"): 2,
+ExtResource("3_7k2nw"): 2,
+ExtResource("4_qp1k8"): 1,
+ExtResource("5_7k2nw"): 2
+})
+max_health_bonus = 20.0
+damage_bonus = 3.0
+move_speed_bonus = 25.0
+attack_speed_bonus = 0.15
+heal_percent = 1.0
+metadata/_custom_type_script = "uid://dfcdn1r1cnc5a"
